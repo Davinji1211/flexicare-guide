@@ -1,0 +1,1431 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flexicare 員工福利指南</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft JhengHei', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #dc143c 0%, #8b0000 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #dc143c 0%, #8b0000 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+            position: relative;
+        }
+
+        .logo {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            background: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .logo img {
+            height: 35px;
+            display: block;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        header p {
+            font-size: 1.2em;
+            opacity: 0.95;
+        }
+
+        nav {
+            background: #f8f9fa;
+            padding: 20px 30px;
+            border-bottom: 2px solid #e9ecef;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .nav-btn {
+            background: white;
+            border: 2px solid #dc143c;
+            color: #dc143c;
+            padding: 12px 24px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            background: #dc143c;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(220, 20, 60, 0.3);
+        }
+
+        .nav-btn.active {
+            background: #dc143c;
+            color: white;
+        }
+
+        .content {
+            padding: 40px 30px;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            color: #dc143c;
+            font-size: 2em;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #dc143c;
+        }
+
+        /* Benefits Cards */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .benefit-card {
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            padding: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .benefit-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #dc143c, #8b0000);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .benefit-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .benefit-card:hover {
+            border-color: #dc143c;
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(220, 20, 60, 0.2);
+        }
+
+        .benefit-card h3 {
+            color: #dc143c;
+            font-size: 1.4em;
+            margin-bottom: 10px;
+        }
+
+        .benefit-card .tagline {
+            color: #6c757d;
+            font-size: 0.95em;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+
+        .benefit-card .item-list {
+            color: #495057;
+            font-size: 0.95em;
+            line-height: 1.8;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #e9ecef;
+        }
+
+        .benefit-card .item-list ul {
+            padding-left: 20px;
+            margin: 0;
+        }
+
+        .benefit-card .item-list li {
+            margin-bottom: 8px;
+        }
+
+        .benefit-card .expand-icon {
+            display: inline-block;
+            margin-left: 8px;
+            transition: transform 0.3s ease;
+            color: #dc143c;
+            font-size: 1.2em;
+        }
+
+        .benefit-card:hover .expand-icon {
+            transform: translateX(5px);
+        }
+
+        .benefit-card .click-hint {
+            margin-top: 15px;
+            font-size: 0.85em;
+            color: #dc143c;
+            font-weight: 600;
+            text-align: right;
+        }
+
+        /* Detail Page Styles */
+        .detail-page {
+            animation: slideIn 0.4s ease;
+        }
+
+        @keyframes slideIn {
+            from { 
+                opacity: 0; 
+                transform: translateX(30px); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateX(0); 
+            }
+        }
+
+        .back-btn {
+            background: #f8f9fa;
+            border: 2px solid #dc143c;
+            color: #dc143c;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-bottom: 20px;
+        }
+
+        .back-btn:hover {
+            background: #dc143c;
+            color: white;
+            transform: translateX(-5px);
+        }
+
+        .tagline-large {
+            font-size: 1.3em;
+            color: #6c757d;
+            font-style: italic;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #e9ecef;
+        }
+
+        .detail-content {
+            margin-top: 30px;
+        }
+
+        .benefit-item {
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .benefit-item:hover {
+            border-color: #dc143c;
+            box-shadow: 0 4px 12px rgba(220, 20, 60, 0.1);
+        }
+
+        .benefit-item h3 {
+            color: #dc143c;
+            font-size: 1.4em;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f8f9fa;
+        }
+
+        .placeholder-box {
+            background: #f8f9fa;
+            border-left: 4px solid #dc143c;
+            padding: 20px;
+            border-radius: 8px;
+            color: #6c757d;
+            font-style: italic;
+        }
+
+        .placeholder-box p {
+            margin: 0;
+        }
+
+        /* Benefit Details Styling */
+        .benefit-details {
+            color: #495057;
+            line-height: 1.8;
+        }
+
+        .benefit-details ul {
+            padding-left: 20px;
+            margin: 10px 0;
+        }
+
+        .benefit-details li {
+            margin-bottom: 8px;
+        }
+
+        .benefit-details p {
+            margin: 10px 0;
+        }
+
+        .doc-required {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 4px;
+        }
+
+        .doc-required p {
+            margin: 0 0 10px 0;
+            color: #856404;
+            font-weight: 600;
+        }
+
+        .doc-required ol {
+            margin: 0;
+            padding-left: 20px;
+            color: #856404;
+        }
+
+        .doc-required li {
+            margin-bottom: 5px;
+        }
+
+        /* Steps Accordion */
+        .steps-container {
+            margin-top: 30px;
+        }
+
+        .step-item {
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .step-header {
+            padding: 20px 25px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #f8f9fa;
+            transition: background 0.3s ease;
+        }
+
+        .step-header:hover {
+            background: #e9ecef;
+        }
+
+        .step-item.active .step-header {
+            background: #dc143c;
+            color: white;
+        }
+
+        .step-title {
+            font-size: 1.2em;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .step-number {
+            background: #dc143c;
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.9em;
+        }
+
+        .step-item.active .step-number {
+            background: white;
+            color: #dc143c;
+        }
+
+        .step-chevron {
+            transition: transform 0.3s ease;
+            font-size: 1.3em;
+        }
+
+        .step-item.active .step-chevron {
+            transform: rotate(180deg);
+        }
+
+        .step-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+
+        .step-item.active .step-content {
+            max-height: 800px;
+        }
+
+        .step-details {
+            padding: 25px;
+            background: white;
+        }
+
+        .step-section {
+            margin-bottom: 20px;
+        }
+
+        .step-section h4 {
+            color: #dc143c;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .step-section ul {
+            padding-left: 20px;
+            color: #495057;
+        }
+
+        .step-section li {
+            margin-bottom: 8px;
+        }
+
+        .tip-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 4px;
+        }
+
+        .tip-box strong {
+            color: #856404;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding: 30px 0;
+            margin-top: 30px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 30px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: #dc143c;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 70px;
+            margin-bottom: 30px;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 20px;
+            top: 5px;
+            width: 24px;
+            height: 24px;
+            background: #dc143c;
+            border: 4px solid white;
+            border-radius: 50%;
+            box-shadow: 0 0 0 3px #dc143c;
+        }
+
+        .timeline-content {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #dc143c;
+        }
+
+        .timeline-content h4 {
+            color: #dc143c;
+            margin-bottom: 8px;
+            font-size: 1.2em;
+        }
+
+        .timeline-content p {
+            color: #495057;
+        }
+
+        /* Q&A Accordion */
+        .qa-container {
+            margin-top: 30px;
+        }
+
+        .qa-item {
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            overflow: hidden;
+        }
+
+        .qa-question {
+            padding: 20px 25px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            background: #f8f9fa;
+            transition: background 0.3s ease;
+            gap: 15px;
+        }
+
+        .qa-question:hover {
+            background: #e9ecef;
+        }
+
+        .qa-item.active .qa-question {
+            background: #dc143c;
+            color: white;
+        }
+
+        .qa-q-text {
+            font-weight: 600;
+            font-size: 1.05em;
+            flex: 1;
+        }
+
+        .qa-icon {
+            transition: transform 0.3s ease;
+            font-size: 1.3em;
+            flex-shrink: 0;
+        }
+
+        .qa-item.active .qa-icon {
+            transform: rotate(180deg);
+        }
+
+        .qa-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+
+        .qa-item.active .qa-answer {
+            max-height: 500px;
+        }
+
+        .qa-answer-content {
+            padding: 25px;
+            background: white;
+            color: #495057;
+            line-height: 1.8;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2em;
+            }
+
+            .logo {
+                top: 15px;
+                right: 20px;
+                padding: 8px 15px;
+            }
+
+            .logo img {
+                height: 28px;
+            }
+
+            .benefits-grid {
+                grid-template-columns: 1fr;
+            }
+
+            nav {
+                padding: 15px 20px;
+            }
+
+            .nav-btn {
+                font-size: 0.9em;
+                padding: 10px 18px;
+            }
+
+            .content {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Takeda_Pharmaceutical_Company_logo.svg/1024px-Takeda_Pharmaceutical_Company_logo.svg.png" alt="TAKEDA">
+            </div>
+            <h1>Takeda FlexiCare</h1>
+            <p>歡迎來到 Takeda FlexiCare：屬於你的彈性福利指南</p>
+            <p style="font-size: 1em; margin-top: 15px; line-height: 1.8;">在這裡，福利不再是固定模板，而是根據你的需求量身打造！<br>
+            武田提供的 FlexiCare 彈性福利計畫，每年為通過試用期的員工（含約聘人員）提供 <strong>TWD 18,000</strong> 的彈性額度，<br>
+            再加上 <strong>TWD 2,000</strong> 的基礎健檢額度。讓我們一起看看如何善用這些資源吧！</p>
+        </header>
+
+        <nav>
+            <button class="nav-btn active" data-section="benefits">Benefits Overview</button>
+            <button class="nav-btn" data-section="apply">How to Apply</button>
+            <button class="nav-btn" data-section="dates">Important Dates</button>
+            <button class="nav-btn" data-section="qa">Q&A</button>
+        </nav>
+
+        <div class="content">
+            <!-- Benefits Overview Section -->
+            <div class="section active" id="benefits">
+                <h2>福利總覽 Benefits Overview</h2>
+                <p style="margin-bottom: 20px; color: #6c757d;">點擊任一卡片了解更多詳情 — Click any card to explore details</p>
+                
+                <div class="benefits-grid">
+                    <div class="benefit-card" data-benefit="family">
+                        <h3>Family Care <span class="expand-icon">→</span></h3>
+                        <p class="tagline">家人需要你時，你不用一個人想辦法</p>
+                        <div class="item-list">
+                            <ul>
+                                <li>父母團體保險</li>
+                                <li>育兒補助</li>
+                                <li>長者照護補助</li>
+                                <li>毛小孩相關補助</li>
+                            </ul>
+                        </div>
+                        <p class="click-hint">點擊查看完整介紹 →</p>
+                    </div>
+
+                    <div class="benefit-card" data-benefit="life">
+                        <h3>Life Care <span class="expand-icon">→</span></h3>
+                        <p class="tagline">不只是在上班，而是好好過生活</p>
+                        <div class="item-list">
+                            <ul>
+                                <li>退休金加碼提撥</li>
+                                <li>外訓補助</li>
+                            </ul>
+                        </div>
+                        <p class="click-hint">點擊查看完整介紹 →</p>
+                    </div>
+
+                    <div class="benefit-card" data-benefit="health">
+                        <h3>Health Care <span class="expand-icon">→</span></h3>
+                        <p class="tagline">照顧健康這件事，有我們支持</p>
+                        <div class="item-list">
+                            <ul>
+                                <li>疫苗補助</li>
+                                <li>健康檢查</li>
+                                <li>運動補助</li>
+                                <li>諮商補助</li>
+                            </ul>
+                        </div>
+                        <p class="click-hint">點擊查看完整介紹 →</p>
+                    </div>
+
+                    <div class="benefit-card" data-benefit="flexi">
+                        <h3>Flexi Leave <span class="expand-icon">→</span></h3>
+                        <p class="tagline">當你需要暫停一下，這裡幫你留好空位</p>
+                        <div class="item-list">
+                            <ul>
+                                <li>特殊日</li>
+                            </ul>
+                        </div>
+                        <p class="click-hint">點擊查看完整介紹 →</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Family Care Detail Page -->
+            <div class="section detail-page" id="detail-family">
+                <button class="back-btn" onclick="backToBenefits()">← 返回福利總覽</button>
+                <h2>👨‍👩‍👧‍👦 Family Care｜全家人的守護</h2>
+                <p class="tagline-large">我們知道，照顧好家裡的大小寶貝（包括毛小孩）對你有多重要。</p>
+
+                <div class="detail-content">
+                    <div class="benefit-item">
+                        <h3>📋 父母團體保險</h3>
+                        <div class="benefit-details">
+                            <p><strong>規則：</strong></p>
+                            <ul>
+                                <li>僅限直系父母（不含配偶父母）</li>
+                                <li>承保年齡上限為 85 歲</li>
+                                <li>住院醫療保額每日 1,200 元</li>
+                            </ul>
+                            
+                            <p style="margin-top: 15px;"><strong>記得：</strong></p>
+                            <ul>
+                                <li>每年 3 月 14 日前要完成申請</li>
+                                <li>年中不可加退保</li>
+                            </ul>
+                            
+                            <div class="doc-required">
+                                <p><strong>📄 必備文件：</strong></p>
+                                <ol>
+                                    <li>彈性福利註冊表</li>
+                                    <li>健康聲明書（須由父母親簽並填寫日期）</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="benefit-item">
+                        <h3>👶 育兒補助 (0-12 歲)</h3>
+                        <div class="benefit-details">
+                            <p><strong>支援：</strong></p>
+                            <ul>
+                                <li>托嬰中心</li>
+                                <li>幼兒園</li>
+                                <li>FY2025 起放寬至合法立案的安親班或課後才藝補習</li>
+                            </ul>
+                            
+                            <p style="margin-top: 15px;"><strong>小叮嚀：</strong></p>
+                            <ul>
+                                <li>寒暑假的冬夏令營不在補助範圍內喔</li>
+                            </ul>
+                            
+                            <div class="doc-required">
+                                <p><strong>📄 必備文件：</strong></p>
+                                <ol>
+                                    <li>核銷申請表</li>
+                                    <li>有小孩姓名的學費單據</li>
+                                    <li>戶口名簿影本或戶籍謄本</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="benefit-item">
+                        <h3>👵 長者照護補助</h3>
+                        <div class="benefit-details">
+                            <p><strong>對象：</strong></p>
+                            <ul>
+                                <li>包含你的直系長輩及配偶父母</li>
+                            </ul>
+                            
+                            <p style="margin-top: 15px;"><strong>內容：</strong></p>
+                            <ul>
+                                <li>補助長輩日間照護中心費用</li>
+                                <li>相關看護費用</li>
+                            </ul>
+                            
+                            <div class="doc-required">
+                                <p><strong>📄 必備文件：</strong></p>
+                                <ol>
+                                    <li>核銷申請表</li>
+                                    <li>有長輩姓名的合約或費用收據</li>
+                                    <li>戶口名簿或戶籍謄本</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="benefit-item">
+                        <h3>🐾 毛小孩相關補助</h3>
+                        <div class="benefit-details">
+                            <p><strong>專屬寵愛：</strong></p>
+                            <ul>
+                                <li>目前配合政府規定，僅限已登記之貓、犬</li>
+                            </ul>
+                            
+                            <p style="margin-top: 15px;"><strong>內容：</strong></p>
+                            <ul>
+                                <li>寵物保險</li>
+                                <li>晶片植入登記</li>
+                                <li>節育手術費用</li>
+                            </ul>
+                            
+                            <div class="doc-required">
+                                <p><strong>📄 必備文件：</strong></p>
+                                <ol>
+                                    <li>核銷申請表</li>
+                                    <li>寵物登記證影本（飼主須為員工本人）</li>
+                                    <li>費用收據或要保書</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Life Care Detail Page -->
+            <div class="section detail-page" id="detail-life">
+                <button class="back-btn" onclick="backToBenefits()">← 返回福利總覽</button>
+                <h2>🚀 Life Care｜豐富你的生活</h2>
+                <p class="tagline-large">在忙碌之餘，也別忘了投資未來和自我成長。</p>
+
+                <div class="detail-content">
+                    <div class="benefit-item">
+                        <h3>💰 退休金加碼提撥</h3>
+                        <div class="benefit-details">
+                            <p><strong>規則：</strong></p>
+                            <ul>
+                                <li>僅適用於<strong>「勞退新制」</strong>員工</li>
+                                <li>只要在 3 月 14 日前申請，公司會在 4、5、6 月加碼提撥 3%</li>
+                                <li>共計 9% 入帳</li>
+                            </ul>
+                            
+                            <div class="doc-required">
+                                <p><strong>📄 必備文件：</strong></p>
+                                <ol>
+                                    <li>彈性福利註冊表</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="benefit-item">
+                        <h3>📚 外訓補助 (非工作相關)</h3>
+                        <div class="benefit-details">
+                            <p><strong>勇敢跨界：</strong></p>
+                            <ul>
+                                <li>針對非工作相關的個人自我發展課程</li>
+                            </ul>
+                            
+                            <p style="margin-top: 15px;"><strong>注意：</strong></p>
+                            <ul>
+                                <li>僅補助課程費</li>
+                                <li>不補助書籍、教材或考照報名費</li>
+                            </ul>
+                            
+                            <div class="doc-required">
+                                <p><strong>📄 必備文件：</strong></p>
+                                <ol>
+                                    <li>核銷申請表</li>
+                                    <li>有本人姓名的課程收據</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Health Care Detail Page -->
+            <div class="section detail-page" id="detail-health">
+                <button class="back-btn" onclick="backToBenefits()">← 返回福利總覽</button>
+                <h2>🍎 Health Care｜身心靈的健康</h2>
+                <p class="tagline-large">你的健康是公司最珍貴的資產，我們提供多重防護。</p>
+
+                <div class="detail-content">
+                    <div class="benefit-item">
+                        <h3>💉 疫苗補助</h3>
+                        <div class="benefit-details">
+                            <p><strong>分享愛：</strong></p>
+                            <ul>
+                                <li>本人、配偶及子女均適用</li>
+                                <li>不限疫苗種類（如流感、HPV 等）</li>
+                            </ul>
+                            
+                            <p style="margin-top: 15px;"><strong>小規則：</strong></p>
+                            <ul>
+                                <li>僅補助疫苗費用，不含掛號費與診斷費</li>
+                            </ul>
+                            
+                            <div class="doc-required">
+                                <p><strong>📄 必備文件：</strong></p>
+                                <ol>
+                                    <li>核銷申請表</li>
+                                    <li>有姓名之醫療單據</li>
+                                    <li>戶口名簿或戶籍謄本</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="benefit-item">
+                        <h3>🏥 基礎健康檢查 (TWD 2,000)</h3>
+                        <div class="benefit-details">
+                            <p><strong>規則：</strong></p>
+                            <ul>
+                                <li>必須在公司簽約合作的診所（如聯安、101 診所等）使用</li>
+                            </ul>
+                            
+                            <div class="doc-required">
+                                <p><strong>📄 必備文件：</strong></p>
+                                <ol>
+                                    <li>核銷申請表</li>
+                                    <li>有本人姓名的收據及明細</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="benefit-item">
+                        <h3>🏥 健檢升級 (自選加碼)</h3>
+                        <div class="benefit-details">
+                            <p><strong>規則：</strong></p>
+                            <ul>
+                                <li>可在任何合格機構加購健檢項目</li>
+                                <li>僅限健檢，疾病治療費用不可申報</li>
+                            </ul>
+                            
+                            <div class="doc-required">
+                                <p><strong>📄 必備文件：</strong></p>
+                                <ol>
+                                    <li>核銷申請表</li>
+                                    <li>有本人姓名的收據及明細</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="benefit-item">
+                        <h3>🏃 運動補助</h3>
+                        <div class="benefit-details">
+                            <p><strong>動起來：</strong></p>
+                            <ul>
+                                <li>補助健身房</li>
+                                <li>運動課程</li>
+                                <li>運動競賽報名費或場地租借</li>
+                            </ul>
+                            
+                            <p style="margin-top: 15px;"><strong>注意：</strong></p>
+                            <ul>
+                                <li>不補助運動器材、營養品及服飾</li>
+                            </ul>
+                            
+                            <div class="doc-required">
+                                <p><strong>📄 必備文件：</strong></p>
+                                <ol>
+                                    <li>核銷申請表</li>
+                                    <li>含本人姓名的單據及明細</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="benefit-item">
+                        <h3>🧘 諮商補助</h3>
+                        <div class="benefit-details">
+                            <p><strong>心靈舒壓：</strong></p>
+                            <ul>
+                                <li>補助合格諮商中心或精神科之心理諮商費用</li>
+                            </ul>
+                            
+                            <p style="margin-top: 15px;"><strong>注意：</strong></p>
+                            <ul>
+                                <li>不補助治療、掛號及藥費</li>
+                            </ul>
+                            
+                            <div class="doc-required">
+                                <p><strong>📄 必備文件：</strong></p>
+                                <ol>
+                                    <li>核銷申請表</li>
+                                    <li>含本人姓名的費用收據</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Flexi Leave Detail Page -->
+            <div class="section detail-page" id="detail-flexi">
+                <button class="back-btn" onclick="backToBenefits()">← 返回福利總覽</button>
+                <h2>📅 Flexi Leave｜專屬你的彈性假</h2>
+                <p class="tagline-large">每年 1/1 至 12/31 間，我們額外送你 1 天彈性假。</p>
+
+                <div class="detail-content">
+                    <div class="benefit-item">
+                        <h3>🎉 特殊日申請</h3>
+                        <div class="benefit-details">
+                            <p><strong>你可以選：</strong></p>
+                            <ul>
+                                <li>2/14 情人節</li>
+                                <li>8/8 父親節</li>
+                                <li>12/24 平安夜</li>
+                                <li>生日月任選 1 日</li>
+                                <li>公益志工日</li>
+                            </ul>
+                            
+                            <p style="margin-top: 15px;"><strong>小祕訣：</strong></p>
+                            <ul>
+                                <li>若遇週末不遞延，建議選生日月最彈性</li>
+                                <li>最小申請單位為 1 日</li>
+                            </ul>
+                            
+                            <div class="doc-required">
+                                <p><strong>📄 必備文件：</strong></p>
+                                <ol>
+                                    <li>直接於假勤系統申請</li>
+                                    <li>若為志工活動須檢附志工證明文件</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- How to Apply Section -->
+            <div class="section" id="apply">
+                <h2>如何申請 How to Apply</h2>
+                <p style="margin-bottom: 20px; color: #6c757d;">跟著步驟走，輕鬆搞定申請流程 — Follow these steps to complete your application</p>
+
+                <div class="steps-container">
+                    <div class="step-item">
+                        <div class="step-header">
+                            <div class="step-title">
+                                <span class="step-number">1</span>
+                                <span>Choose & Enjoy — 選擇並使用福利</span>
+                            </div>
+                            <span class="step-chevron">▼</span>
+                        </div>
+                        <div class="step-content">
+                            <div class="step-details">
+                                <div class="step-section">
+                                    <h4>📌 What to do 該做什麼</h4>
+                                    <ul>
+                                        <li>查看你的年度福利額度（Family Care / Life Care / Health Care）</li>
+                                        <li>決定要使用哪一項福利</li>
+                                        <li>消費或使用該服務（例如：報名課程、健康檢查、買展覽票）</li>
+                                        <li>記得保留發票或收據正本</li>
+                                    </ul>
+                                </div>
+                                <div class="step-section">
+                                    <h4>🔗 Where to do it 在哪裡做</h4>
+                                    <ul>
+                                        <li>登入內部人資系統 → Flexicare Portal</li>
+                                        <li>查看「My Benefits Dashboard」確認剩餘額度</li>
+                                    </ul>
+                                </div>
+                                <div class="tip-box">
+                                    <strong>💡 Tips / 小提醒：</strong> 先確認額度再消費，避免超額。記得索取統一發票或收據，電子發票也可以！
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="step-item">
+                        <div class="step-header">
+                            <div class="step-title">
+                                <span class="step-number">2</span>
+                                <span>Submit — 提交申請</span>
+                            </div>
+                            <span class="step-chevron">▼</span>
+                        </div>
+                        <div class="step-content">
+                            <div class="step-details">
+                                <div class="step-section">
+                                    <h4>📌 What to do 該做什麼</h4>
+                                    <ul>
+                                        <li>填寫線上申請表單</li>
+                                        <li>上傳發票或收據照片（需清晰可辨識）</li>
+                                        <li>選擇福利類別（Family / Life / Health）</li>
+                                        <li>送出申請</li>
+                                    </ul>
+                                </div>
+                                <div class="step-section">
+                                    <h4>🔗 Where to do it 在哪裡做</h4>
+                                    <ul>
+                                        <li>人資系統 → Flexicare Portal → "Submit Claim"</li>
+                                        <li>或透過 HR Bot（內部通訊軟體）快速提交</li>
+                                    </ul>
+                                </div>
+                                <div class="tip-box">
+                                    <strong>💡 Tips / 常見錯誤：</strong> 照片要清楚！模糊、反光、日期不明的收據無法核銷。建議使用掃描 App 提高清晰度。
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="step-item">
+                        <div class="step-header">
+                            <div class="step-title">
+                                <span class="step-number">3</span>
+                                <span>Reimburse — 核銷與撥款</span>
+                            </div>
+                            <span class="step-chevron">▼</span>
+                        </div>
+                        <div class="step-content">
+                            <div class="step-details">
+                                <div class="step-section">
+                                    <h4>📌 What to do 該做什麼</h4>
+                                    <ul>
+                                        <li>等待人資部門審核（通常 3-5 個工作天）</li>
+                                        <li>收到核准通知後，款項將於次月薪資一併匯入</li>
+                                        <li>如有問題，人資會透過系統或 email 聯繫你補件</li>
+                                    </ul>
+                                </div>
+                                <div class="step-section">
+                                    <h4>🔗 Where to do it 在哪裡做</h4>
+                                    <ul>
+                                        <li>追蹤進度：人資系統 → "My Claims" → 查看狀態</li>
+                                        <li>核銷記錄會顯示：待審核 / 已核准 / 需補件 / 已撥款</li>
+                                    </ul>
+                                </div>
+                                <div class="tip-box">
+                                    <strong>💡 Tips / 小提醒：</strong> 如果超過 7 天未收到回覆，可主動聯繫 HR，別害羞！
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="step-item">
+                        <div class="step-header">
+                            <div class="step-title">
+                                <span class="step-number">4</span>
+                                <span>Tracking Balance — 追蹤餘額</span>
+                            </div>
+                            <span class="step-chevron">▼</span>
+                        </div>
+                        <div class="step-content">
+                            <div class="step-details">
+                                <div class="step-section">
+                                    <h4>📌 What to do 該做什麼</h4>
+                                    <ul>
+                                        <li>定期檢查各項福利的剩餘額度</li>
+                                        <li>規劃剩餘額度的使用計畫</li>
+                                        <li>年底前確保額度用完（不可遞延）</li>
+                                    </ul>
+                                </div>
+                                <div class="step-section">
+                                    <h4>🔗 Where to do it 在哪裡做</h4>
+                                    <ul>
+                                        <li>人資系統首頁即可看到即時餘額儀表板</li>
+                                        <li>也可設定「低額度提醒」（例如剩下 NT$5,000 時通知）</li>
+                                    </ul>
+                                </div>
+                                <div class="tip-box">
+                                    <strong>💡 Tips / 小提醒：</strong> 建議每季檢查一次，避免年底才發現額度快過期！
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="step-item">
+                        <div class="step-header">
+                            <div class="step-title">
+                                <span class="step-number">5</span>
+                                <span>Important Dates — 重要時程</span>
+                            </div>
+                            <span class="step-chevron">▼</span>
+                        </div>
+                        <div class="step-content">
+                            <div class="step-details">
+                                <div class="step-section">
+                                    <h4>📌 What to do 該做什麼</h4>
+                                    <ul>
+                                        <li>記住關鍵時間點，避免錯過申請或使用期限</li>
+                                        <li>年度福利週期：每年 1/1 - 12/31</li>
+                                        <li>最後申請日：12/20（當年度最後一次提交）</li>
+                                        <li>未使用額度不可遞延至隔年</li>
+                                    </ul>
+                                </div>
+                                <div class="step-section">
+                                    <h4>🔗 Where to do it 在哪裡做</h4>
+                                    <ul>
+                                        <li>人資系統會在關鍵時間點發送提醒通知</li>
+                                        <li>也可訂閱 Outlook 行事曆提醒</li>
+                                    </ul>
+                                </div>
+                                <div class="tip-box">
+                                    <strong>💡 Tips / 小提醒：</strong> 設定手機提醒，確保不會錯過重要日期！
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Important Dates Section -->
+            <div class="section" id="dates">
+                <h2>重要時程 Important Dates</h2>
+                <p style="margin-bottom: 20px; color: #6c757d;">別錯過這些關鍵時刻 — Don't miss these key moments</p>
+
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <h4>🎯 福利週期開始</h4>
+                            <p><strong>日期：</strong>每年 1月1日</p>
+                            <p>新年度福利額度生效，可開始使用 Family Care、Life Care、Health Care 及 Flexi Leave</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <h4>📢 第一季度提醒</h4>
+                            <p><strong>日期：</strong>3月底</p>
+                            <p>系統將發送第一次額度使用提醒，鼓勵同仁開始規劃福利使用</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <h4>⏰ 年中檢視點</h4>
+                            <p><strong>日期：</strong>6月30日</p>
+                            <p>建議檢視已使用額度，並規劃下半年福利使用計畫</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <h4>🔔 年底最後衝刺提醒</h4>
+                            <p><strong>日期：</strong>11月1日</p>
+                            <p>系統將發送最後提醒，請盡快使用剩餘額度，避免浪費</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <h4>⚠️ 最後申請截止日</h4>
+                            <p><strong>日期：</strong>12月20日</p>
+                            <p><strong>關鍵！</strong>這是當年度最後一次提交申請的日期，之後系統將關閉，未使用額度無法遞延</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <h4>🔄 福利週期結束</h4>
+                            <p><strong>日期：</strong>12月31日</p>
+                            <p>本年度福利週期正式結束，未使用額度歸零，新年度額度將於次日生效</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q&A Section -->
+            <div class="section" id="qa">
+                <h2>常見問題 Q&A</h2>
+                <p style="margin-bottom: 20px; color: #6c757d;">這裡有大家最常問的問題 — Here are the most frequently asked questions</p>
+
+                <div class="qa-container">
+                    <div class="qa-item">
+                        <div class="qa-question">
+                            <span class="qa-q-text">Q1: 如果公司指定的日期是週末怎麼辦？如果我忘記使用可否遞延至隔年？</span>
+                            <span class="qa-icon">▼</span>
+                        </div>
+                        <div class="qa-answer">
+                            <div class="qa-answer-content">
+                                Flexi Leave 的宗旨在於額外提供員工除特休外額外 1 日，可彈性運用於未放假的特殊節日（如情人節、父親節、平安夜與生日）。<br><br>
+                                
+                                若指定日期遇到週末或國定假日，將不另外遞延或替代。<br><br>
+                                
+                                公司鼓勵員工提前規劃，若指定日為假日，可改選生日當月任選 1 日使用。
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="qa-item">
+                        <div class="qa-question">
+                            <span class="qa-q-text">Q2: 我想要把全年度 1 日的彈性假分次使用可以嗎？</span>
+                            <span class="qa-icon">▼</span>
+                        </div>
+                        <div class="qa-answer">
+                            <div class="qa-answer-content">
+                                彈性假的最小申請單位為 1 日，不可分次使用。<br><br>
+                                
+                                若有小於 1 日的請假需求，請改申請特休或其他假別。
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="qa-item">
+                        <div class="qa-question">
+                            <span class="qa-q-text">Q3: 我可以同時申請多項福利嗎？會不會有衝突？</span>
+                            <span class="qa-icon">▼</span>
+                        </div>
+                        <div class="qa-answer">
+                            <div class="qa-answer-content">
+                                當然可以！Family Care、Life Care、Health Care 三項福利是獨立計算的，可以同時使用，互不影響。<br><br>
+                                
+                                例如：你可以在同一個月內使用 Health Care 做健康檢查，同時用 Life Care 報名健身課程，再用 Family Care 支付家人的醫療費用。<br><br>
+                                
+                                只要不超過各自的年度額度上限即可。
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="qa-item">
+                        <div class="qa-question">
+                            <span class="qa-q-text">Q4: 如果發票遺失或是電子發票已過期怎麼辦？</span>
+                            <span class="qa-icon">▼</span>
+                        </div>
+                        <div class="qa-answer">
+                            <div class="qa-answer-content">
+                                如果發票遺失，可以嘗試以下方式：<br><br>
+                                
+                                • <strong>電子發票：</strong>透過手機條碼或載具重新下載發票證明<br>
+                                • <strong>信用卡支付：</strong>提供信用卡交易明細作為佐證<br>
+                                • <strong>商家補開：</strong>聯繫商家補開收據或交易證明<br><br>
+                                
+                                若上述方式都無法取得證明，建議聯繫 HR 討論個案處理方式。<br><br>
+                                
+                                <strong>小提醒：</strong>建議消費後立即拍照備份，避免遺失！
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="qa-item">
+                        <div class="qa-question">
+                            <span class="qa-q-text">Q5: 我是新進員工，福利額度會按比例計算嗎？</span>
+                            <span class="qa-icon">▼</span>
+                        </div>
+                        <div class="qa-answer">
+                            <div class="qa-answer-content">
+                                是的，新進員工的福利額度會依據到職月份按比例計算。<br><br>
+                                
+                                計算方式：(12 - 到職月份 + 1) / 12 × 全年額度<br><br>
+                                
+                                例如：<br>
+                                • 3月到職：可使用額度 = 10/12 的全年額度<br>
+                                • 7月到職：可使用額度 = 6/12 的全年額度<br><br>
+                                
+                                到職當月算完整一個月。詳細額度可登入系統查看「My Benefits Dashboard」。
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Navigation
+        const navBtns = document.querySelectorAll('.nav-btn');
+        const sections = document.querySelectorAll('.section');
+
+        navBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const targetSection = btn.dataset.section;
+                
+                // Update active nav button
+                navBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                // Update active section
+                sections.forEach(section => {
+                    section.classList.remove('active');
+                    if (section.id === targetSection) {
+                        section.classList.add('active');
+                    }
+                });
+            });
+        });
+
+        // Benefit Cards - Navigate to detail pages
+        const benefitCards = document.querySelectorAll('.benefit-card');
+        
+        benefitCards.forEach(card => {
+            card.addEventListener('click', () => {
+                const benefitType = card.dataset.benefit;
+                
+                // Hide all sections
+                sections.forEach(section => section.classList.remove('active'));
+                
+                // Show the corresponding detail page
+                const detailPage = document.getElementById(`detail-${benefitType}`);
+                if (detailPage) {
+                    detailPage.classList.add('active');
+                }
+                
+                // Scroll to top
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+
+        // Back to Benefits function
+        function backToBenefits() {
+            // Hide all sections
+            sections.forEach(section => section.classList.remove('active'));
+            
+            // Show benefits overview
+            document.getElementById('benefits').classList.add('active');
+            
+            // Update nav button
+            navBtns.forEach(b => b.classList.remove('active'));
+            document.querySelector('[data-section="benefits"]').classList.add('active');
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Steps Accordion
+        const stepItems = document.querySelectorAll('.step-item');
+        
+        stepItems.forEach(item => {
+            const header = item.querySelector('.step-header');
+            
+            header.addEventListener('click', () => {
+                // Close all other items (accordion behavior)
+                stepItems.forEach(otherItem => {
+                    if (otherItem !== item) {
+                        otherItem.classList.remove('active');
+                    }
+                });
+                
+                // Toggle current item
+                item.classList.toggle('active');
+            });
+        });
+
+        // Q&A Accordion
+        const qaItems = document.querySelectorAll('.qa-item');
+        
+        qaItems.forEach(item => {
+            const question = item.querySelector('.qa-question');
+            
+            question.addEventListener('click', () => {
+                item.classList.toggle('active');
+            });
+        });
+    </script>
+</body>
+</html>
